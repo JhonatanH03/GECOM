@@ -94,6 +94,15 @@ function generarContrasenaTemporal(length = 12) {
   return Array.from({ length }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
 }
 
+function formatearTelefonoInput(event) {
+  let value = event.target.value.replace(/\D/g, "");
+  if (value.length > 13) value = value.slice(0, 13);
+  if (value.length > 1) value = `${value.slice(0, 1)}-${value.slice(1)}`;
+  if (value.length > 5) value = `${value.slice(0, 5)}-${value.slice(5)}`;
+  if (value.length > 9) value = `${value.slice(0, 9)}-${value.slice(9)}`;
+  event.target.value = value;
+}
+
 function normalizarTexto(valor) {
   return String(valor || "").trim();
 }
@@ -183,6 +192,12 @@ window.addEventListener("DOMContentLoaded", async () => {
       }
       renderMunicipiosAyuntamiento();
     });
+  }
+
+  const telefonoInput = document.getElementById("telefono");
+  if (telefonoInput) {
+    telefonoInput.maxLength = 14;
+    telefonoInput.addEventListener("input", formatearTelefonoInput);
   }
 
   protegerPrefijoUsuario();

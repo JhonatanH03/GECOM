@@ -89,6 +89,15 @@ function protegerPrefijoUsuario() {
   });
 }
 
+function formatearCedulaInput(event) {
+  let digits = event.target.value.replace(/\D/g, "").slice(0, 11);
+  let formatted = "";
+  if (digits.length > 0) formatted += digits.slice(0, 3);
+  if (digits.length > 3) formatted += `-${digits.slice(3, 10)}`;
+  if (digits.length > 10) formatted += `-${digits.slice(10)}`;
+  event.target.value = formatted;
+}
+
 function generarContrasenaTemporal(length = 12) {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
   const cryptoApi = window.crypto || window.msCrypto;
@@ -228,6 +237,13 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   protegerPrefijoUsuario();
 
+  const cedulaInput = document.getElementById("cedula");
+  if (cedulaInput) {
+    cedulaInput.placeholder = "000-0000000-0";
+    cedulaInput.maxLength = 13;
+    cedulaInput.addEventListener("input", formatearCedulaInput);
+  }
+
   juntasBody.addEventListener("click", (event) => {
     const btn = event.target.closest(".gecom-open-actions-btn");
     if (!btn || rolLocal !== "ayuntamiento") return;
@@ -264,6 +280,12 @@ form.addEventListener("submit", async (event) => {
   const telefonoValido = /^1-\d{3}-\d{3}-\d{4}$/;
   if (!telefonoValido.test(telefono)) {
     showModalAlert("El teléfono debe tener el formato 1-000-000-0000.", "danger");
+    return;
+  }
+
+  const cedulaValido = /^\d{3}-\d{7}-\d$/;
+  if (cedula && !cedulaValido.test(cedula)) {
+    showModalAlert("La cédula debe tener el formato 000-0000000-0.", "danger");
     return;
   }
 
@@ -706,6 +728,7 @@ if (contrasenaInput) {
 
 const telefonoInput = document.getElementById("telefono");
 if (telefonoInput) {
+  telefonoInput.maxLength = 14;
   telefonoInput.addEventListener("input", (e) => {
     let v = e.target.value.replace(/\D/g, "");
     if (v.length > 13) v = v.slice(0, 13);
