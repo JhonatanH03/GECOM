@@ -2009,6 +2009,158 @@ tr.skeleton-row td {
   animation: none !important;
 }
 
+/* Estadísticas: diseño visual más premium */
+.stats-page {
+  padding-bottom: 2.5rem;
+}
+
+.stats-hero {
+  background: linear-gradient(135deg, #0f4c81 0%, #1d4ed8 45%, #0ea5e9 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+  border-radius: 1.25rem;
+  padding: 1.35rem 1.4rem;
+}
+
+.stats-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.stats-badge.subtle {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}
+
+.stats-back-btn {
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+}
+
+.stats-filter-card {
+  border: 1px solid rgba(13, 110, 253, 0.14);
+  border-radius: 1.15rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.stats-filter-card .accordion-button {
+  border-radius: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.stats-filter-card .accordion-button:not(.collapsed) {
+  color: #0f4c81;
+  background: rgba(14, 165, 233, 0.08);
+  box-shadow: inset 0 -1px 0 rgba(14, 165, 233, 0.12);
+}
+
+.stats-filter-card .form-control,
+.stats-filter-card .form-select,
+.stats-filter-card .preset-btn {
+  border-radius: 0.8rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  transition: all 0.2s ease;
+}
+
+.stats-filter-card .form-control:focus,
+.stats-filter-card .form-select:focus,
+.stats-filter-card .preset-btn:hover {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 0.16rem rgba(37, 99, 235, 0.12);
+}
+
+.stats-metric-card {
+  border: 0;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+}
+
+.stats-metric-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.stats-metric-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.stats-metric-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.stats-metric-pendiente .stats-metric-icon {
+  background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+}
+
+.stats-metric-proceso .stats-metric-icon {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+}
+
+.stats-metric-resuelta .stats-metric-icon {
+  background: linear-gradient(135deg, #059669 0%, #34d399 100%);
+}
+
+.stats-metric-rechazada .stats-metric-icon {
+  background: linear-gradient(135deg, #dc2626 0%, #fb7185 100%);
+}
+
+.stats-chart-card {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+.stats-chart-card canvas {
+  width: 100% !important;
+}
+
+.stats-export-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  box-shadow: 0 12px 24px rgba(220, 38, 38, 0.2);
+}
+
+.stats-export-btn:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(220, 38, 38, 0.26);
+}
+
 /* Botones con transición suave sin bounce */
 .btn {
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
@@ -2585,6 +2737,69 @@ textarea.form-control:focus {
 
 [data-bs-theme="dark"] .table tbody tr:hover {
   background: rgba(94, 179, 255, 0.08);
+}
+
+/* Dark mode support for advanced stats filters */
+[data-bs-theme="dark"] .stats-filter-card {
+  background: #111827;
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.55);
+}
+
+[data-bs-theme="dark"] .stats-filter-card .accordion-button {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 0.85rem;
+}
+
+[data-bs-theme="dark"] .stats-filter-card .accordion-button:not(.collapsed) {
+  background: rgba(59, 130, 246, 0.12);
+  color: #dbeafe;
+  box-shadow: inset 0 -1px 0 rgba(96, 165, 250, 0.24);
+}
+
+[data-bs-theme="dark"] .stats-filter-card .accordion-button::after {
+  filter: invert(1);
+}
+
+[data-bs-theme="dark"] .stats-filter-card .form-control,
+[data-bs-theme="dark"] .stats-filter-card .form-select,
+[data-bs-theme="dark"] .stats-filter-card .preset-btn {
+  background-color: #111827;
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .stats-filter-card .form-control::placeholder,
+[data-bs-theme="dark"] .stats-filter-card .form-select option {
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .stats-filter-card .form-control:focus,
+[data-bs-theme="dark"] .stats-filter-card .form-select:focus,
+[data-bs-theme="dark"] .stats-filter-card .preset-btn:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 0.16rem rgba(96, 165, 250, 0.16);
+}
+
+[data-bs-theme="dark"] .stats-filter-card .preset-btn {
+  color: #f8fafc;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+[data-bs-theme="dark"] .stats-filter-card .preset-btn:hover {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+[data-bs-theme="dark"] .stats-filter-card .btn-outline-danger {
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+[data-bs-theme="dark"] .stats-filter-card .btn-outline-danger:hover {
+  background: rgba(248, 113, 113, 0.12);
 }
 
 /* ─── ANIMACIONES ─── */
