@@ -31,6 +31,33 @@ let filtroActual = {
   busquedaTexto: ""
 };
 
+function formatearFechaInput(fecha) {
+  const anio = fecha.getFullYear();
+  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+  const dia = String(fecha.getDate()).padStart(2, "0");
+  return `${anio}-${mes}-${dia}`;
+}
+
+function parsearFechaLocal(fechaStr) {
+  if (!fechaStr) return null;
+  const [anio, mes, dia] = fechaStr.split("-").map(Number);
+  return new Date(anio, mes - 1, dia);
+}
+
+function parsearFechaInicio(fechaStr) {
+  const fecha = parsearFechaLocal(fechaStr);
+  if (!fecha) return null;
+  fecha.setHours(0, 0, 0, 0);
+  return fecha;
+}
+
+function parsearFechaFin(fechaStr) {
+  const fecha = parsearFechaLocal(fechaStr);
+  if (!fecha) return null;
+  fecha.setHours(23, 59, 59, 999);
+  return fecha;
+}
+
 // Cargar usuarios y provincias
 async function cargarUsuariosYProvincias() {
   const snapshot = await getDocs(collection(db, "JuntasDeVecinos"));
@@ -275,14 +302,13 @@ function actualizarEstadisticas() {
     let incluir = true;
     
     if (fechaDesde) {
-      const desde = new Date(fechaDesde);
+      const desde = parsearFechaInicio(fechaDesde);
       const fechaDenuncia = d.fecha.toDate ? d.fecha.toDate() : new Date(d.fecha);
       if (fechaDenuncia < desde) incluir = false;
     }
     
     if (fechaHasta) {
-      const hasta = new Date(fechaHasta);
-      hasta.setHours(23, 59, 59, 999);
+      const hasta = parsearFechaFin(fechaHasta);
       const fechaDenuncia = d.fecha.toDate ? d.fecha.toDate() : new Date(d.fecha);
       if (fechaDenuncia > hasta) incluir = false;
     }
@@ -437,8 +463,8 @@ document.querySelectorAll(".preset-btn").forEach(btn => {
         break;
     }
 
-    document.getElementById("fechaDesde").value = desde.toISOString().split("T")[0];
-    document.getElementById("fechaHasta").value = hasta.toISOString().split("T")[0];
+    document.getElementById("fechaDesde").value = formatearFechaInput(desde);
+    document.getElementById("fechaHasta").value = formatearFechaInput(hasta);
     actualizarEstadisticas();
   });
 });

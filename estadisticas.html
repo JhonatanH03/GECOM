@@ -21,20 +21,31 @@
 
 <div id="appLayoutContainer"></div>
 
-<main class="app-main-content">
-<div class="container mt-5">
+<main class="app-main-content stats-page">
+<div class="container mt-4 mt-lg-5">
 
-  <div class="mb-3">
-    <a href="dashboard.html" class="btn btn-secondary">
-      <i class="bi bi-arrow-left"></i> Volver al Panel Principal
-    </a>
+  <div class="card stats-hero border-0 mb-4">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-8">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="stats-badge">
+            <i class="bi bi-graph-up-arrow me-1"></i> Vista general
+          </span>
+        </div>
+        <h2 class="mb-2 fw-bold">Estadísticas de Denuncias</h2>
+        <p class="mb-0 opacity-75">Monitorea estados, ubicaciones y tendencias con una vista más clara y profesional.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="dashboard.html" class="btn btn-light stats-back-btn">
+          <i class="bi bi-arrow-left"></i> Volver al panel
+        </a>
+      </div>
+    </div>
   </div>
-
-  <h2 class="text-center mb-4">Estadísticas de Denuncias</h2>
 
   <!-- � FILTROS -->
   <!-- FILTROS MEJORADOS -->
-  <div class="card p-4 shadow mb-4">
+  <div class="card stats-filter-card p-4 mb-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h5 class="mb-0"><i class="bi bi-funnel-fill me-2"></i> Filtros Avanzados</h5>
       <div>
@@ -156,41 +167,69 @@
   <!-- 📊 Gráfico por municipio -->
   <div class="row mb-4">
     <div class="col-12">
-      <div class="card p-4 shadow" style="min-height:340px;">
-        <h5 class="text-center mb-3"><i class="bi bi-geo-alt-fill text-info"></i> Denuncias por Municipio</h5>
+      <div class="card stats-chart-card p-4" style="min-height:340px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h5 class="mb-1 fw-bold"><i class="bi bi-geo-alt-fill text-info me-2"></i> Denuncias por Municipio</h5>
+            <p class="text-muted small mb-0">Distribución geográfica de las denuncias registradas.</p>
+          </div>
+          <span class="stats-badge subtle">
+            <i class="bi bi-pin-map me-1"></i> Ubicación
+          </span>
+        </div>
         <canvas id="graficoMunicipios" height="180" style="max-height:320px;"></canvas>
       </div>
     </div>
   </div>
 
   <!-- �🔢 KPIs -->
-  <div class="row text-center mb-4">
+  <div class="row g-3 mb-4">
 
     <div class="col-md-3">
-      <div class="card p-3 shadow">
-        <h6>Pendientes</h6>
-        <h3 id="pendiente">0</h3>
+      <div class="card stats-metric-card stats-metric-pendiente p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <p class="stats-metric-label mb-1">Pendientes</p>
+            <h3 id="pendiente" class="stats-metric-value mb-0">0</h3>
+          </div>
+          <div class="stats-metric-icon"><i class="bi bi-clock-history"></i></div>
+        </div>
       </div>
     </div>
 
     <div class="col-md-3">
-      <div class="card p-3 shadow">
-        <h6>En proceso</h6>
-        <h3 id="proceso">0</h3>
+      <div class="card stats-metric-card stats-metric-proceso p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <p class="stats-metric-label mb-1">En proceso</p>
+            <h3 id="proceso" class="stats-metric-value mb-0">0</h3>
+          </div>
+          <div class="stats-metric-icon"><i class="bi bi-activity"></i></div>
+        </div>
       </div>
     </div>
 
     <div class="col-md-3">
-      <div class="card p-3 shadow">
-        <h6>Resueltas</h6>
-        <h3 id="resuelta">0</h3>
+      <div class="card stats-metric-card stats-metric-resuelta p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <p class="stats-metric-label mb-1">Resueltas</p>
+            <h3 id="resuelta" class="stats-metric-value mb-0">0</h3>
+          </div>
+          <div class="stats-metric-icon"><i class="bi bi-check2-circle"></i></div>
+        </div>
       </div>
     </div>
 
     <div class="col-md-3">
-      <div class="card p-3 shadow">
-        <h6>Rechazadas</h6>
-        <h3 id="rechazada">0</h3>
+      <div class="card stats-metric-card stats-metric-rechazada p-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <p class="stats-metric-label mb-1">Rechazadas</p>
+            <h3 id="rechazada" class="stats-metric-value mb-0">0</h3>
+          </div>
+          <div class="stats-metric-icon"><i class="bi bi-slash-circle"></i></div>
+        </div>
       </div>
     </div>
 
@@ -200,15 +239,21 @@
   <div class="row">
 
     <div class="col-md-6">
-      <div class="card p-4 shadow">
-        <h5 class="text-center">Gráfico de Barras</h5>
+      <div class="card stats-chart-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0 fw-bold"><i class="bi bi-bar-chart-fill text-primary me-2"></i> Gráfico de Barras</h5>
+          <span class="stats-badge subtle"><i class="bi bi-pie-chart me-1"></i> Estado</span>
+        </div>
         <canvas id="graficoBarras"></canvas>
       </div>
     </div>
 
     <div class="col-md-6">
-      <div class="card p-4 shadow">
-        <h5 class="text-center">Gráfico Circular</h5>
+      <div class="card stats-chart-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0 fw-bold"><i class="bi bi-pie-chart-fill text-success me-2"></i> Gráfico Circular</h5>
+          <span class="stats-badge subtle"><i class="bi bi-graph-up me-1"></i> Resumen</span>
+        </div>
         <canvas id="graficoPastel"></canvas>
       </div>
     </div>
@@ -218,8 +263,11 @@
   <!-- 📈 TENDENCIAS -->
   <div class="row mt-4">
     <div class="col-12">
-      <div class="card p-4 shadow">
-        <h5 class="text-center">Tendencias (Últimos 30 días)</h5>
+      <div class="card stats-chart-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0 fw-bold"><i class="bi bi-graph-up-arrow text-warning me-2"></i> Tendencias (Últimos 30 días)</h5>
+          <span class="stats-badge subtle"><i class="bi bi-calendar3 me-1"></i> Tiempo</span>
+        </div>
         <canvas id="graficoTendencias"></canvas>
       </div>
     </div>
@@ -228,7 +276,7 @@
   <!-- 📤 EXPORTAR -->
   <div class="row mt-4 mb-5">
     <div class="col-12 text-center">
-      <button id="exportarPDF" class="btn btn-danger">
+      <button id="exportarPDF" class="btn stats-export-btn">
         <i class="bi bi-file-earmark-pdf-fill me-2"></i>Exportar reporte PDF
       </button>
     </div>

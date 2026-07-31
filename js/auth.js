@@ -45,6 +45,15 @@ function usuarioInternoValido(usuario) {
   return normalizarUsuario(usuario).replace(/[^a-z0-9_]/g, '').length > 0;
 }
 
+function formatearTelefonoInput(event) {
+  let value = event.target.value.replace(/\D/g, '');
+  if (value.length > 13) value = value.slice(0, 13);
+  if (value.length > 1) value = `${value.slice(0, 1)}-${value.slice(1)}`;
+  if (value.length > 5) value = `${value.slice(0, 5)}-${value.slice(5)}`;
+  if (value.length > 9) value = `${value.slice(0, 9)}-${value.slice(9)}`;
+  event.target.value = value;
+}
+
 async function obtenerPerfilPorUid(uid) {
   const colecciones = [
     { nombre: "Administradores", rol: "admin" },
@@ -79,6 +88,15 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
+
+  ["reg_telefonoJunta", "reg_telefonoAyuntamiento", "reg_telefonoAdmin"].forEach((id) => {
+    const input = document.getElementById(id);
+    if (input) {
+      input.placeholder = "1-000-000-0000";
+      input.maxLength = 14;
+      input.addEventListener("input", formatearTelefonoInput);
+    }
+  });
 });
 
 
