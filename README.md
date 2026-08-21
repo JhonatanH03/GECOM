@@ -11,7 +11,7 @@ Clona este proyecto en tu máquina:
 git clone <URL_DEL_REPOSITORIO>
 cd GECOM
 ```
-
+ 
 ### 2. Configurar el backend
 
 ```bash
@@ -167,4 +167,5 @@ La aplicación soporta español (ES) e inglés (EN):
 - El diccionario está en `js/i18n.js` — agregar nuevas traducciones allí
 
 ---
+.
 
